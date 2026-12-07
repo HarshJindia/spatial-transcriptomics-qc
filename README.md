@@ -1,6 +1,6 @@
 # Spatial transcriptomics: spot alignment and QC
 
-Align spatial coordinates and expression by exact, unique spot identities. Quantify coverage and preserve coordinate integrity before visualization.
+This project checks that the spot IDs in a spatial expression table match the coordinates before plotting. It also reports how many spots were matched.
 
 ![Synthetic example](examples/output/overview.svg)
 
@@ -31,14 +31,12 @@ A spot-by-feature expression DataFrame and coordinate DataFrame with the same sp
 
 
 
-## Interpretation and limitations
+The two tables are joined by exact spot IDs, regardless of row order. This is a QC step only; segmentation, deconvolution and tissue interpretation are separate analyses.
 
-Do not infer pairs from row order or strip suffixes silently. This QC does not perform segmentation, cell-type deconvolution, or anatomical interpretation.
-
-The Python example uses arbitrary identifiers and fixed random seeds; the tests check data integrity, not biological validation. The workflow is adapted from transferable analysis methods, with institution-specific code, sensitive metadata, and research datasets excluded.
+The example uses simulated spot IDs and fixed input tables. The tests check alignment and data integrity. No unpublished data or institution-specific code is included.
 
 [Back to the computational biology portfolio](https://github.com/HarshJindia)
 
-## Development history
+## Source notes
 
-The underlying research workflow predates this public repository. Related original analysis scripts in the HPC source archive have recorded last-modified dates of **September 9, 2026**. The portable implementation, synthetic demonstration and documentation were prepared for public release on **December 2, 2026**. Git commits record the portfolio publication and refactoring rather than the dates of the original research. Archive timestamps indicate recorded source-file modification dates, not a complete version history.
+This example was adapted from earlier HPC workflows and uses public or simulated inputs. The [source history](historical-source/README.md) records the original file timestamps; Git commits record the public release.
